@@ -1,0 +1,79 @@
+/* Vue3 + Element Plus 样式兼容：Element Plus 的 DOM 结构和默认尺寸与 Element UI 不同，这里恢复原（Vue2 + Element UI）页面的外观 */
+
+/* ---------- 评分组件 el-rate ----------
+   Element Plus 的 .el-rate 固定高度 32px（Element UI 为 20px），星星间距默认 6px，会把商户详情等页面的内容整体往下推 */
+.el-rate {
+    height: 20px;
+    line-height: 1;
+}
+.el-rate .el-rate__item {
+    --el-rate-icon-margin: 0px;
+}
+
+/* ---------- 输入框 ----------
+   Element Plus 的边框和圆角在外层 .el-input__wrapper 上，不再在 .el-input__inner 上 */
+/* 首页搜索框：原版 size="mini" 高度 28px，Element Plus 没有 mini，用 small 并固定为 28px */
+.search-input .el-input {
+    --el-input-height: 28px;
+    height: 28px;
+    line-height: 28px;
+}
+.search-input .el-input__wrapper {
+    border-radius: 20px;
+    padding: 0 15px 0 5px;
+    box-shadow: 0 0 0 1px #dcdfe6 inset;
+}
+.search-input .el-input__inner {
+    height: 28px;
+    line-height: 28px;
+}
+.search-input .el-input__prefix-inner > :last-child {
+    margin-right: 0;
+}
+.search-input .el-input__icon {
+    width: 25px;
+    margin-left: 0;
+}
+
+/* 登录页输入框：原版高度 40px、圆角 4px */
+.login-form .el-input {
+    --el-input-height: 40px;
+    height: 40px;
+    line-height: 40px;
+}
+.login-form .el-input__wrapper {
+    border-radius: 4px;
+    padding: 0 15px;
+}
+
+/* ---------- 按钮 ----------
+   Element Plus 默认按钮高度 32px（Element UI 为 40px） */
+.login-form .el-button {
+    height: 40px;
+    padding: 12px 20px;
+    float: none;
+}
+
+/* ---------- 标签页 el-tabs ----------
+   Element Plus 的 .el-tabs__header 是 flex 且垂直居中，配合页面里 header 高度 10% 的设置，标签会整体下移约 7px；
+   选中项默认蓝色，恢复为原来的橙色 */
+.el-tabs__header {
+    display: block;
+    flex-shrink: 0;
+}
+.el-tabs__item.is-active,
+.el-tabs__item:hover {
+    color: #ff6633;
+}
+.el-tabs__active-bar {
+    background-color: #ff6633;
+}
+
+/* ---------- 占位文字颜色 ----------
+   Element Plus 默认占位文字 #a8abb2，Element UI 为 #c0c4cc */
+.el-input__inner::placeholder {
+    color: #c0c4cc;
+}
+.el-input__inner::-webkit-input-placeholder {
+    color: #c0c4cc;
+}

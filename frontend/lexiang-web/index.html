@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>乐享生活</title>
+  <link rel="icon" href="/favicon.ico">
+  <!-- SPA 外层挂载点：撑满视口高度，使内部 #app 的 height:100% 与原来直接挂在 body 下时一致 -->
+  <style>#root { height: 100%; }</style>
+  <!-- 各页面的样式表由路由按原来的顺序动态加载（见 src/router/index.js，文件在 public/page-css） -->
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
